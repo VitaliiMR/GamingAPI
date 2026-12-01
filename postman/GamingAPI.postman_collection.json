@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Gaming API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Games",
+      "item": [
+        { "name": "Get all games", "request": { "method": "GET", "url": "{{baseUrl}}/api/games" } },
+        { "name": "Get game", "request": { "method": "GET", "url": "{{baseUrl}}/api/games/1" } },
+        { "name": "Create game", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Cyberpunk 2077\",\n  \"description\": \"Open-world action RPG\",\n  \"price\": 29.99,\n  \"releaseDate\": \"2020-12-10\",\n  \"developerId\": 1,\n  \"genreIds\": [1],\n  \"platformIds\": [1]\n}" }, "url": "{{baseUrl}}/api/games" } },
+        { "name": "Update game", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"price\": 24.99\n}" }, "url": "{{baseUrl}}/api/games/1" } },
+        { "name": "Delete game", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/games/1" } }
+      ]
+    },
+    {
+      "name": "Genres",
+      "item": [
+        { "name": "Get all genres", "request": { "method": "GET", "url": "{{baseUrl}}/api/genres" } },
+        { "name": "Get genre", "request": { "method": "GET", "url": "{{baseUrl}}/api/genres/1" } },
+        { "name": "Create genre", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Action\"\n}" }, "url": "{{baseUrl}}/api/genres" } },
+        { "name": "Update genre", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Action RPG\"\n}" }, "url": "{{baseUrl}}/api/genres/1" } },
+        { "name": "Delete genre", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/genres/1" } }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        { "name": "Get all developers", "request": { "method": "GET", "url": "{{baseUrl}}/api/developers" } },
+        { "name": "Get developer", "request": { "method": "GET", "url": "{{baseUrl}}/api/developers/1" } },
+        { "name": "Create developer", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nintendo\",\n  \"country\": \"Japan\"\n}" }, "url": "{{baseUrl}}/api/developers" } },
+        { "name": "Update developer", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"country\": \"Poland\"\n}" }, "url": "{{baseUrl}}/api/developers/1" } },
+        { "name": "Delete developer", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/developers/1" } }
+      ]
+    },
+    {
+      "name": "Platforms",
+      "item": [
+        { "name": "Get all platforms", "request": { "method": "GET", "url": "{{baseUrl}}/api/platforms" } },
+        { "name": "Get platform", "request": { "method": "GET", "url": "{{baseUrl}}/api/platforms/1" } },
+        { "name": "Create platform", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Xbox Series X\"\n}" }, "url": "{{baseUrl}}/api/platforms" } },
+        { "name": "Update platform", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Xbox Series X|S\"\n}" }, "url": "{{baseUrl}}/api/platforms/1" } },
+        { "name": "Delete platform", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/platforms/1" } }
+      ]
+    },
+    {
+      "name": "Game-Genre relations",
+      "item": [
+        { "name": "Get all relations", "request": { "method": "GET", "url": "{{baseUrl}}/api/relations/game-genres" } },
+        { "name": "Get relation", "request": { "method": "GET", "url": "{{baseUrl}}/api/relations/game-genres/1/1" } },
+        { "name": "Create relation", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"gameId\": 1,\n  \"genreId\": 2\n}" }, "url": "{{baseUrl}}/api/relations/game-genres" } },
+        { "name": "Update relation", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"gameId\": 1,\n  \"genreId\": 1\n}" }, "url": "{{baseUrl}}/api/relations/game-genres/1/2" } },
+        { "name": "Delete relation", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/relations/game-genres/1/1" } }
+      ]
+    },
+    {
+      "name": "Game-Platform relations",
+      "item": [
+        { "name": "Get all relations", "request": { "method": "GET", "url": "{{baseUrl}}/api/relations/game-platforms" } },
+        { "name": "Get relation", "request": { "method": "GET", "url": "{{baseUrl}}/api/relations/game-platforms/1/1" } },
+        { "name": "Create relation", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"gameId\": 1,\n  \"platformId\": 2\n}" }, "url": "{{baseUrl}}/api/relations/game-platforms" } },
+        { "name": "Update relation", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"gameId\": 1,\n  \"platformId\": 1\n}" }, "url": "{{baseUrl}}/api/relations/game-platforms/1/2" } },
+        { "name": "Delete relation", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/relations/game-platforms/1/1" } }
+      ]
+    }
+  ]
+}
